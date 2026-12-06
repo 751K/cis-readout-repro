@@ -4,7 +4,7 @@
 
 器件模型：`nch_33` 为 65 nm LP 3.3 V I/O 晶体管；`nch_25od33`、`pch_25od33` 为 40 nm LP 2.5 V 晶体管，工作于 3.3 V 过驱动；`nch_18`、`pch_18` 为 40 nm LP 1.8 V 晶体管。
 
-![晶体管级原理图](figures/schematic.svg)
+<img src="figures/schematic.svg" alt="晶体管级原理图" width="100%">
 
 ## 1. 像素与列线
 

@@ -26,7 +26,7 @@ HCG and LCG are the pixel's high and low conversion-gain modes. Within either mo
 
 ## Circuit Architecture
 
-![Transistor-level schematic](figures/schematic.svg)
+<img src="figures/schematic.svg" alt="Transistor-level schematic" width="100%">
 
 The readout chain consists of the pixel and column line, two sample-and-hold circuits, a voltage-to-current converter and a second-order continuous-time ΔΣ modulator, totaling 94 transistors. The overall and standalone schematics use the same simulation netlist. Port labels identify the connections between modules. Device sizes and connections, passive components and supply voltages are listed in [sizes.md](sizes.md) (in Chinese).
 
@@ -40,7 +40,7 @@ The time axis starts when DCG turns off in HCG. Pixel reset releases 50 ns later
 
 ### Pixel and Column Line
 
-![Pixel and column line](figures/blocks/pixel.svg)
+<img src="figures/blocks/pixel.svg" alt="Pixel and column line" width="100%">
 
 Two pixels share one floating diffusion (FD). Transfer gates T1 and T2 move the photodiode charge to the FD; source followers T5 and T6 are connected in parallel and drive two column lines through row-select transistors T7 and T8. T3 is the dual-conversion-gain (DCG) switch. During HCG readout it isolates the DC node so that the effective FD capacitance sets the gain. During LCG readout it connects the DC-node capacitance C_DCG to FD, increasing the capacitance and reducing conversion gain. T4 resets the FD through the DC node.
 
@@ -56,7 +56,7 @@ The transient retains the final split-column RC ladder and S/H loading. The left
 
 ### kT/C-Cancelling Flip-Around Sample-and-Hold
 
-![Reset-side sample-and-hold](figures/blocks/sample_hold.svg)
+<img src="figures/blocks/sample_hold.svg" alt="Reset-side sample-and-hold" width="100%">
 
 [Signal-side sample-and-hold schematic (ΦS)](figures/blocks/sample_hold_signal.svg)
 
@@ -87,7 +87,7 @@ Holding both SW3 switches open raises the contribution from the two SW2 sampling
 
 ### Voltage-to-Current Conversion, Analog CDS and AGC
 
-![Analog CDS and gain selection](figures/blocks/analog_cds.svg)
+<img src="figures/blocks/analog_cds.svg" alt="Analog CDS and gain selection" width="100%">
 
 The two sample-and-hold circuits clamp nodes X_R and X_S to the reset and signal levels. Resistor R_CDS between them therefore carries (V_ΦR − V_ΦS)/R_CDS, performing correlated double sampling (CDS) in the analog domain. Current source DMFW supplies I_fullwell; the reset-side PMOS DTR sinks the remainder, and the signal-side PMOS DTS delivers the signal current to the modulator. DMPED provides a dark bias current that keeps DTS conducting in the dark. AGC is implemented by switching R_CDS: when the signal is below 1/8 of full scale, R_CDS is reduced from approximately 737 kΩ to 92.1 kΩ, raising the analog gain by 18 dB. The digital output is scaled back to the 0 dB branch before the two ranges are joined.
 
@@ -105,7 +105,7 @@ Markers are simulated points with each branch forced separately. The solid segme
 
 ### Second-Order Continuous-Time ΔΣ Modulator
 
-![Both ΔΣ integrators connected by DX1, with shared DRQ and DRQB inputs to the feedback DACs](figures/blocks/sdm_integrators.svg)
+<img src="figures/blocks/sdm_integrators.svg" alt="Both ΔΣ integrators connected by DX1, with shared DRQ and DRQB inputs to the feedback DACs" width="100%">
 
 The modulator is one closed loop. The CDS signal current integrates directly on C1 at X1. A five-transistor PMOS-input transconductor converts the difference between X1 and VREF1 into current, which integrates on C2 at X2. The 1-bit PMOS-input StrongARM comparator compares X2 with VREF2 when CLKB is low and resets its internal nodes to ground when CLKB is high. A NOR SR latch holds the result, and the transmission-gate retiming latch added in this reproduction produces DRQ and DRQB on the clock edge.
 
@@ -135,7 +135,7 @@ At **288 MHz**, the sweep compares **112, 224, 336 and 446 cycles**. Each run us
 
 #### StrongARM Comparator
 
-![StrongARM comparator](figures/blocks/comparator.svg)
+<img src="figures/blocks/comparator.svg" alt="StrongARM comparator" width="100%">
 
 ![StrongARM regeneration and decision delay versus input overdrive](figures/strongarm_performance.png)
 
@@ -143,7 +143,7 @@ The comparator test retains the downstream SR latch and retiming stages with the
 
 #### NOR SR Latch
 
-![NOR SR latch](figures/blocks/sr_latch.svg)
+<img src="figures/blocks/sr_latch.svg" alt="NOR SR latch" width="100%">
 
 ![SR latch retains its decision while the StrongARM outputs reset](figures/sr_latch_performance.png)
 
@@ -151,7 +151,7 @@ With alternating ±20 mV comparator inputs, the SR latch updates its output duri
 
 #### Retiming Latch
 
-![Retiming latch that drives both feedback DACs](figures/blocks/retiming.svg)
+<img src="figures/blocks/retiming.svg" alt="Retiming latch that drives both feedback DACs" width="100%">
 
 ![Unretimed and retimed DAC drive waveforms](figures/retiming_performance.png)
 

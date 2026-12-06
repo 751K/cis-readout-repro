@@ -26,7 +26,7 @@ HCG 和 LCG 分别指像素的高、低转换增益。每种转换增益下，AG
 
 ## 电路架构
 
-![晶体管级原理图](figures/schematic.svg)
+<img src="figures/schematic.svg" alt="晶体管级原理图" width="100%">
 
 读出链由像素与列线、两路采样保持、电压–电流转换和二阶连续时间 ΔΣ 调制器组成，共 94 个晶体管，总图与独立模块图采用同一份仿真网表，跨模块连接通过端口名对应。各器件的尺寸与连接、无源元件及电源电压见 [sizes.md](sizes.md)。
 
@@ -40,7 +40,7 @@ HCG 和 LCG 分别指像素的高、低转换增益。每种转换增益下，AG
 
 ### 像素与列线
 
-![像素与列线](figures/blocks/pixel.svg)
+<img src="figures/blocks/pixel.svg" alt="像素与列线" width="100%">
 
 像素采用两像素共享浮置扩散节点（FD）的结构。转移管 T1、T2 将光电二极管的电荷转移至 FD；源跟随器 T5、T6 并联，经行选管 T7、T8 分别接至两条列线。T3 为双转换增益（DCG）开关。HCG 读出时 T3 关断，转换增益由 FD 的有效电容决定。LCG 读出时 T3 导通，DC 节点电容 C_DCG 并入 FD，使转换增益降低。T4 经 DC 节点对 FD 复位。
 
@@ -56,7 +56,7 @@ HCG 和 LCG 分别指像素的高、低转换增益。每种转换增益下，AG
 
 ### 消 kT/C 翻转式采样保持
 
-![复位侧采样保持](figures/blocks/sample_hold.svg)
+<img src="figures/blocks/sample_hold.svg" alt="复位侧采样保持" width="100%">
 
 [信号侧采样保持原理图（ΦS）](figures/blocks/sample_hold_signal.svg)
 
@@ -87,7 +87,7 @@ HCG 和 LCG 分别指像素的高、低转换增益。每种转换增益下，AG
 
 ### 电压–电流转换、模拟 CDS 与 AGC
 
-![模拟 CDS 与增益切换](figures/blocks/analog_cds.svg)
+<img src="figures/blocks/analog_cds.svg" alt="模拟 CDS 与增益切换" width="100%">
 
 两路采样保持分别将节点 X_R、X_S 钳位在复位电平和信号电平，二者之间接电阻 R_CDS，流过 R_CDS 的电流即为 (V_ΦR − V_ΦS)/R_CDS，在模拟域完成相关双采样（CDS）。电流源 DMFW 提供 I_fullwell，复位侧 PMOS DTR 分流剩余电流，信号侧 PMOS DTS 将信号电流送入调制器；DMPED 提供暗场偏置电流，保证暗场时 DTS 不截止。AGC 通过切换 R_CDS 实现。信号低于满量程的 1/8 时，R_CDS 从约 737 kΩ 降至 92.1 kΩ，模拟增益提高 18 dB。拼接前再将高增益档的数字输出折算至 0 dB 档。
 
@@ -105,7 +105,7 @@ HCG 和 LCG 分别指像素的高、低转换增益。每种转换增益下，AG
 
 ### 二阶连续时间 ΔΣ 调制器
 
-![两级 ΔΣ 积分器通过 DX1 相连，两路反馈 DAC 共用 DRQ 和 DRQB](figures/blocks/sdm_integrators.svg)
+<img src="figures/blocks/sdm_integrators.svg" alt="两级 ΔΣ 积分器通过 DX1 相连，两路反馈 DAC 共用 DRQ 和 DRQB" width="100%">
 
 调制器的两级积分与 1 bit 判决共用一个闭环。模拟 CDS 的信号电流直接在 C1（X1 节点）上积分。五管 PMOS 输入跨导级将 X1 与 VREF1 的电压差转换成电流，再在 C2（X2 节点）上积分。PMOS 输入 StrongARM 比较器在 CLKB 为低时比较 X2 和 VREF2，在 CLKB 为高时将内部节点复位到地。NOR 型 SR 锁存器保持判决结果，本复现补充的传输门锁存器再按时钟边沿输出 DRQ 和 DRQB。
 
@@ -135,7 +135,7 @@ C1 和 C2 分别为 90 fF 和 120 fF。读噪分析重放 HCG、+18 dB 暗场比
 
 #### StrongARM 比较器
 
-![StrongARM 比较器](figures/blocks/comparator.svg)
+<img src="figures/blocks/comparator.svg" alt="StrongARM 比较器" width="100%">
 
 ![StrongARM 再生瞬态及不同过驱动下的判决延迟](figures/strongarm_performance.png)
 
@@ -143,7 +143,7 @@ C1 和 C2 分别为 90 fF 和 120 fF。读噪分析重放 HCG、+18 dB 暗场比
 
 #### NOR 型 SR 锁存器
 
-![NOR 型 SR 锁存器](figures/blocks/sr_latch.svg)
+<img src="figures/blocks/sr_latch.svg" alt="NOR 型 SR 锁存器" width="100%">
 
 ![SR 锁存器在 StrongARM 输出复位期间保持判决](figures/sr_latch_performance.png)
 
@@ -151,7 +151,7 @@ C1 和 C2 分别为 90 fF 和 120 fF。读噪分析重放 HCG、+18 dB 暗场比
 
 #### 重定时锁存器
 
-![驱动两路反馈 DAC 的重定时锁存器](figures/blocks/retiming.svg)
+<img src="figures/blocks/retiming.svg" alt="驱动两路反馈 DAC 的重定时锁存器" width="100%">
 
 ![重定时前后的 DAC 驱动波形](figures/retiming_performance.png)
 
