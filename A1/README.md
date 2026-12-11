@@ -28,7 +28,7 @@ HCG and LCG are the pixel's high and low conversion-gain modes. Within either mo
 
 <img src="figures/schematic.svg" alt="Transistor-level schematic" width="100%">
 
-The readout chain consists of the pixel and column line, two sample-and-hold circuits, a voltage-to-current converter and a second-order continuous-time ΔΣ modulator, totaling 94 transistors. The overall and standalone schematics use the same simulation netlist. Port labels identify the connections between modules. Device sizes and connections, passive components and supply voltages are listed in [sizes.md](sizes.md) (in Chinese).
+The readout chain consists of the pixel and column line, two sample-and-hold circuits, a voltage-to-current converter and a second-order continuous-time ΔΣ modulator, totaling 94 transistors. The overall and standalone schematics use the same simulation netlist. Port labels identify the connections between modules. Device sizes and connections, passive components and supply voltages are listed in [sizes.md](sizes.md) (in Chinese). Editable schematics are in [canvas/](canvas/).
 
 In [2], readout and conversion are pipelined across an 8.1 µs horizontal period. The readout phase resets the pixel, samples the reset level (ΦR), transfers photocharge, and samples the signal level (ΦS). Each sample has its own kT/C cancellation window. The AGC decision follows signal sampling. Eight S/H pairs share one ΔΣ ADC, with four conversion slots per horizontal period. The single-channel simulation runs its conversion immediately after readout and allocates 0.45 µs to flip-around settling and integrator reset before modulation.
 
