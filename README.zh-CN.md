@@ -10,7 +10,7 @@
 |---|---|---|---|---|
 | [A1](A1/) | Sony A1（IMX610） | 列并行消 kT/C 采样保持 + 二阶连续时间 ΔΣ ADC | Okada et al., ISSCC 2021；JSSC 2021 | 已完成 |
 | [A9III](A9III/) | Sony A9 III | 像素级单斜率 ADC，全局快门 | Kainuma et al., ISSCC 2025；Sakakibara et al., JSSC 2025 | 进行中 |
-| [A7V](A7V/) | Sony A7 V | 列并行单斜率 ADC，双转换增益与数字 CDS | — | 进行中 |
+| [A7V](A7V/) | Sony A7 V | 列并行单斜率 ADC，双转换增益与数字 CDS | Sony US 8,749,424 B2；相机实测 | 进行中 |
 
 如果这个项目对你有帮助，欢迎点一个 ⭐ Star。
 
