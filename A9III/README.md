@@ -173,6 +173,40 @@ Results:
 - **Read.** The LBL is not precharged, so the latch must drive 66 fF through T without flipping. This sets a ratio, as in an SRAM cell: T must be weaker than the latch's own feedback. For T lengths from the minimum 0.04 µm up to 0.6 µm, reading a 1 onto an LBL at 0 flips the latch; 0.7 µm is the first length that holds. The model uses 1.0 µm. Reading a 1 then lowers the storage node by at most 0.40 V (to 0.70 V), and reading a 0 raises it by at most 0.18 V. The LBL settles to 90% in 18 ns for a 1 and 8 ns for a 0. The unselected pixel's latches are not disturbed.
 - **Shift.** REN must be off before the ADCK edge that moves the data on. If it is still on, the read buffer and the flip-flop output drive the MBL against each other (it settled at 0.43 V in a test). With REN off first, the MBL holds the value on its capacitance and the next stage takes it correctly.
 
+### Fixed-pattern noise
+
+[1] reports a dark fixed-pattern noise (FPN) of 0.27 LSB rms in HCG and 0.20 LSB rms in LCG at 0 dB (16.2 and 12.0 µV; 1 LSB = 60 µV). Digital CDS removes any per-pixel offset that is the same in the reset and signal conversions, so only effects that differ between the two conversions remain.
+
+The model has one such effect. In the dark, the CDS result is not zero but about 77 µV (HCG) and 67 µV (LCG), the same in every pixel. It scales roughly with 1/C_FD, which points to a small charge (about 0.2 aC) coupled onto the floating FD when the comparator switches. Its pixel-to-pixel variation is a source of FPN. The table gives its sensitivity to each parameter and the resulting spread for assumed mismatch values:
+
+| Parameter | Assumed spread | HCG (µV) | LCG (µV) |
+|---|---|---:|---:|
+| Tail MB threshold | 6 mV | 2.85 | 3.58 |
+| Input pair MA / MR threshold | 15 mV each | 0.87 / 0.86 | 0.67 / 0.68 |
+| Mirror MPL / MPR threshold | 5 mV each | 0.57 / 1.11 | 0.20 / 0.91 |
+| RO | 15% | 1.45 | 1.36 |
+| CFD (and CDC in LCG) | 1% | 0.46 | 0.18 / 0.26 |
+| **Total (rms)** | | **3.7 µV = 0.06 LSB** | **4.1 µV = 0.07 LSB** |
+| Measured [1] | | 16.2 µV | 12.0 µV |
+
+The threshold spreads follow the usual area scaling (Pelgrom) with generic coefficients; they are assumptions, not foundry data. Other devices contribute less than 0.03 µV/mV.
+
+The model accounts for about a quarter of the measured FPN. The measurement itself suggests what is missing. If the two gains shared a voltage-domain term v and a charge-domain term q (in electrons), then v² + (q·CG)² = FPN² for each gain, which gives v ≈ 11 µV and q ≈ 0.19 e⁻. A charge-domain part, such as transfer-gate charge injection or dark-current non-uniformity, is not in the model: the transfer is modeled as an ideal current injection, and dark current is not modeled. The voltage-domain part is about three times what the modeled mismatch gives. FPN is therefore reported but not used as a target.
+
+### Power
+
+[1] reports 1545 mW at 120 frames/s and 14 bits, measured at 75 °C. 70% of it, about 1080 mW, is the pixel-ADC block: pixel drivers, comparators, DAC and DAC buffer, latches, Gray-code generation and repeaters. An estimate from the modeled circuits:
+
+| Part | Basis | Estimate |
+|---|---|---:|
+| Comparators | 25.2M × 25 nA × 2.9 V, on for the 1.04 ms of reset and signal conversion per frame | 228 mW |
+| Repeaters and latches during conversion | 768 repeater chains (114 stages × 288 ADCs each); per ADCK cycle: clock line and flip-flop clock loads, TSPC internal nodes, and one Gray-code bit toggling on the MBL and two LBLs per stage; 32768 cycles per frame | 87 mW |
+| Repeaters during readout | 30 bits per pixel, 16 bits per chain per cycle, 61.6k cycles per frame; random data on every MBL segment | 246 mW |
+| Pixel drivers | RST, FDG and TG at 3.3 V, about 2 fF per pixel each, four pulses per frame | 0.3 mW |
+| **Total** | | **≈ 560 mW** |
+
+This is an order-of-magnitude check, not a validation. The wiring capacitance (0.2 fF/µm), the flip-flop loads and the readout clock are assumptions, and the DAC and its buffer, bias generation, the ADCK and Gray-code distribution to the 768 chains, and leakage at 75 °C are not included. The estimate covers about half of the reported 1080 mW. The comparators alone are about 21% of the 1080 mW, and that part rests only on published numbers: the 25 nA current, the 2.9 V supply and the conversion time.
+
 ## Completed parameter
 
 **What RO does.** RO is a noiseless 40 MΩ resistor between VCL and VCR. It lowers the first-stage gain at the decision instant (dVCR/dREF) from about 17 to about 4.5. A lower first-stage gain lengthens the time over which the second stage integrates and lowers its noise bandwidth. The second stage's noise then has a larger share, so C2nd becomes effective. This single change lowers the read noise most at the steepest ramp, which flattens the slope dependence to the measured K^0.23, and brings HCG and LCG to nearly the same value in µV, as measured.
@@ -196,4 +230,6 @@ The most likely physical source is the output conductance of the 90 nm pixel-lay
 - The end-point INL in HCG is higher than measured (+0.42% against +0.32%); LCG matches (+0.32% against +0.33%). The paper does not define its INL, and the remaining HCG excess depends on the assumed MA size and junction geometry.
 - The pixel layer uses 65 nm device models in place of the paper's 90 nm process.
 - The ramp, bias and supplies are noiseless.
+- The modeled mismatch accounts for about a quarter of the measured FPN; transfer-gate charge injection and dark current are not modeled.
+- The power figure is an order-of-magnitude estimate; the DAC, bias, clock distribution and leakage are not included.
 - The latch and repeater model is a one-bit slice with estimated bit-line capacitances. Its transmission-gate length is set by read stability, not taken from the chip.
